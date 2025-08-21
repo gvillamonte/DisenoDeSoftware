@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Diseño de Software y Buenas Prácticas</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --info: #17a2b8;
+            --gray: #95a5a6;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f8f9fa;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 0 0 10px 10px;
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .section {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1.2rem;
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .card-title {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .principle {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--info);
+        }
+
+        .principle-title {
+            font-weight: bold;
+            color: var(--info);
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .badge-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .badge-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .badge-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .architecture-item {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .architecture-item:hover {
+            transform: scale(1.03);
+            box-shadow: var(--shadow);
+        }
+
+        .architecture-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .pattern-category {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .pattern-list {
+            list-style-type: none;
+        }
+
+        .pattern-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .pattern-list li:last-child {
+            border-bottom: none;
+        }
+
+        .reuse-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .benefit-item {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .color-box {
+            height: 10px;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .color-primary {
+            background-color: var(--primary);
+        }
+
+        .color-secondary {
+            background-color: var(--secondary);
+        }
+
+        .color-accent {
+            background-color: var(--accent);
+        }
+
+        .color-success {
+            background-color: var(--success);
+        }
+
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+            border-radius: 10px 10px 0 0;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Icon replacements with CSS */
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .icon::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 2px;
+            background-color: white;
+        }
+
+        .icon::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 2px;
+            height: 12px;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Diseño de Software y Buenas Prácticas</h1>
+            <p class="subtitle">Principios fundamentales para desarrollar software de calidad</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="section">
+            <h2 class="section-title">¿Qué es el Diseño de Software?</h2>
+            <p>Según la IEEE, el diseño de software es <strong>"el proceso de definir la arquitectura, componentes, interfaces y otras características de un sistema o componente"</strong>. También se refiere al resultado de este proceso.</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3 class="card-title">Componente de Alto Nivel</h3>
+                    <p>Diseño de la arquitectura del software, que define la estructura general y las relaciones entre componentes.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Componente de Bajo Nivel</h3>
+                    <p>Diseño de algoritmos y estructuras de datos que implementan la funcionalidad específica.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Clean Code: Principios Fundamentales</h2>
+            <p>La filosofía "Clean Code" se enfoca en técnicas sencillas para facilitar la lectura y escritura de código.</p>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3 class="card-title">KISS</h3>
+                    <p><strong>Keep It Simple Stupid:</strong> Busca la simplicidad en la estructura del código para reducir la complejidad de lectura.</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">Nombres con Sentido</h3>
+                    <p>Variables, funciones y clases deben tener nombres precisos que reflejen su funcionalidad.</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">Funciones Reducidas</h3>
+                    <p>Funciones cortas (idealmente ≤20 líneas) que siguen el principio de responsabilidad única.</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">DRY</h3>
+                    <p><strong>Don't Repeat Yourself:</strong> Evitar duplicar código mediante refactorización y generalización.</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">YAGNI</h3>
+                    <p><strong>You Aren't Gonna Need It:</strong> Añadir funciones solo cuando sea estrictamente necesario.</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">Legibilidad</h3>
+                    <p>El código debe ser comprensible para otros desarrolladores. La legibilidad es más importante que la concisión.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Principios SOLID</h2>
+            <p>Fundamentales en el desarrollo orientado a objetos para crear código mantenible y escalable.</p>
+            
+            <div class="principle">
+                <div class="principle-title">S - Single Responsibility</div>
+                <p>Cada componente debe tener una única razón para cambiar (un solo trabajo).</p>
+            </div>
+            
+            <div class="principle">
+                <div class="principle-title">O - Open/Closed</div>
+                <p>Los componentes deben estar abiertos para la extensión pero cerrados para la modificación.</p>
+            </div>
+            
+            <div class="principle">
+                <div class="principle-title">L - Liskov Substitution</div>
+                <p>Las subclases deben ser sustituibles por sus clases base sin afectar la funcionalidad.</p>
+            </div>
+            
+            <div class="principle">
+                <div class="principle-title">I - Interface Segregation</div>
+                <p>Prefiere interfaces pequeñas y específicas en lugar de interfaces grandes y genéricas.</p>
+            </div>
+            
+            <div class="principle">
+                <div class="principle-title">D - Dependency Inversion</div>
+                <p>Los módulos de alto nivel no deben depender de módulos de bajo nivel. Ambos deben depender de abstracciones.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Arquitectura de Software</h2>
+            <p>Es el primer paso para construir una aplicación de calidad, basada en el análisis y diseño de una solución.</p>
+            
+            <h3>Estilos Arquitectónicos</h3>
+            <div class="architecture-grid">
+                <div class="architecture-item">
+                    <div class="architecture-icon">L</div>
+                    <h4>Capas</h4>
+                    <p>Divide la aplicación en capas (presentación, negocio, datos).</p>
+                </div>
+                
+                <div class="architecture-item">
+                    <div class="architecture-icon">M</div>
+                    <h4>Monolítico</h4>
+                    <p>Aplicación autosuficiente con componentes acoplados.</p>
+                </div>
+                
+                <div class="architecture-item">
+                    <div class="architecture-icon">μ</div>
+                    <h4>Microservicios</h4>
+                    <p>Componentes pequeños con una única responsabilidad.</p>
+                </div>
+                
+                <div class="architecture-item">
+                    <div class="architecture-icon">E</div>
+                    <h4>EDA</h4>
+                    <p>Arquitectura Dirigida por Eventos, asíncrona y distribuida.</p>
+                </div>
+                
+                <div class="architecture-item">
+                    <div class="architecture-icon">C/S</div>
+                    <h4>Cliente-Servidor</h4>
+                    <p>Servidor provee servicios consumidos por clientes.</p>
+                </div>
+            </div>
+            
+            <h3>Patrones de Diseño</h3>
+            <div class="grid-3">
+                <div class="pattern-category">
+                    <h4>Creacionales</h4>
+                    <ul class="pattern-list">
+                        <li>Singleton</li>
+                        <li>Factory Method</li>
+                        <li>Abstract Factory</li>
+                    </ul>
+                </div>
+                
+                <div class="pattern-category">
+                    <h4>Estructurales</h4>
+                    <ul class="pattern-list">
+                        <li>Adapter</li>
+                        <li>Decorator</li>
+                        <li>Facade</li>
+                    </ul>
+                </div>
+                
+                <div class="pattern-category">
+                    <h4>Comportamiento</h4>
+                    <ul class="pattern-list">
+                        <li>Observer</li>
+                        <li>Strategy</li>
+                        <li>Command</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Reutilización de Software</h2>
+            <p>Proceso de usar recurrentemente activos de software existentes en las fases de desarrollo.</p>
+            
+            <h3>Beneficios de la Reutilización</h3>
+            <div class="reuse-benefits">
+                <div class="benefit-item">
+                    <div class="color-box color-primary"></div>
+                    <h4>Reducción de Costos</h4>
+                    <p>Hasta 60% de reducción en tiempo y esfuerzo de desarrollo</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="color-box color-secondary"></div>
+                    <h4>Mejora de Calidad</h4>
+                    <p>Componentes probados y certificados</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="color-box color-accent"></div>
+                    <h4>Mayor Productividad</h4>
+                    <p>Equipos más eficientes y enfocados</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="color-box color-success"></div>
+                    <h4>Reducción de Riesgos</h4>
+                    <p>Menos errores en componentes probados</p>
+                </div>
+            </div>
+            
+            <h3>Características de Componentes Reutilizables</h3>
+            <div class="card-container">
+                <div class="card">
+                    <span class="badge badge-primary">Identificables</span>
+                    <span class="badge badge-secondary">Documentados</span>
+                    <p>Facilitan su búsqueda y uso</p>
+                </div>
+                
+                <div class="card">
+                    <span class="badge badge-primary">Interfaz definida</span>
+                    <span class="badge badge-secondary">Caja negra</span>
+                    <p>Accesibles solo a través de su interfaz</p>
+                </div>
+                
+                <div class="card">
+                    <span class="badge badge-primary">Servicios invariantes</span>
+                    <span class="badge badge-secondary">Genéricos</span>
+                    <p>Operaciones consistentes y aplicables en varios contextos</p>
+                </div>
+                
+                <div class="card">
+                    <span class="badge badge-primary">Autocontenidos</span>
+                    <span class="badge badge-secondary">Mantenidos</span>
+                    <p>Mínima dependencia y mejora continua</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Escalabilidad y Refactorización</h2>
+            
+            <div class="grid-2">
+                <div>
+                    <h3>Escalabilidad</h3>
+                    <p>Capacidad de un sistema para adaptarse a aumentos de carga sin comprometer rendimiento.</p>
+                    <ul>
+                        <li><strong>Vertical:</strong> Mejorar recursos de un solo servidor</li>
+                        <li><strong>Horizontal:</strong> Agregar más servidores</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Refactorización</h3>
+                    <p>Modificar la estructura interna del código sin alterar su comportamiento externo.</p>
+                    <ul>
+                        <li>Mejora la legibilidad</li>
+                        <li>Facilita el mantenimiento</li>
+                        <li>Elimina "olores de código"</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Infografía basada en el documento "Diseño de software.pdf" - Principios y Buenas Prácticas</p>
+        </div>
+    </footer>
+</body>
+</html>
